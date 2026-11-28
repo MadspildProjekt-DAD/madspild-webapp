@@ -13,16 +13,18 @@ const lookupStatus = document.querySelector("#product-lookup-status");
 const sortOrderSelect = document.querySelector("#sort-order");
 const sortProductsButton = document.querySelector("#sort-products");
 const backendUrl = "http://localhost:3000";
-const productLists = {
-    fridge: document.querySelector("#fridge-products"),
+// Declares the variable productLists, and assigns it an object.
+const productLists = { 
+    fridge: document.querySelector("#fridge-products"), //refers to this element <tbody id="fridge-products"></tbody> in index.html
     freezer: document.querySelector("#freezer-products"),
     pantry: document.querySelector("#pantry-products"),
-};
+}; // The words fridge, freezer, pantry are the object's property keys.
 let scannerControls;
 let scannerActive = false;
 let editingRow = null;
 const DEFAULT_OPENED_SHELF_LIFE_DAYS = 3;
 const STORAGE_KEY = "madspild-state";
+// creates throwOutRow variable, starts empty
 let throwOutRow = null;
 const WASTE_STORAGE_KEY = "madspild-log";
 
@@ -131,7 +133,7 @@ function createProductRow(productList, product) {
     throwOutButton.setAttribute("aria-label", "Smid ud");
     row.cells[4].appendChild(throwOutButton);
     throwOutButton.addEventListener("click", () => {
-        throwOutRow = row;
+        throwOutRow = row; //
         throwOutDialog.showModal();
     });
 
@@ -390,42 +392,48 @@ addProductDialog.addEventListener("click", (event) => {
     }
 });
 
+//
 throwOutDialog.addEventListener("click", (event) => {
     if (event.target === throwOutDialog) {
         throwOutDialog.close();
     }
 });
 
-throwOutForm.addEventListener("submit", (event) => {
+throwOutForm.addEventListener("submit", (event) => { // What happens when submitting the throwOutDialog
     event.preventDefault();
 
-    if (throwOutRow) {
-        const formData = new FormData(throwOutForm);
-        const storage = Object.keys(productLists).find(
-            (key) => productLists[key] === throwOutRow.parentElement
+    if (throwOutRow) { //if makes sure that the block only runs if there is a throwOutRow.
+        const formData = new FormData(throwOutForm); //Collects values entered in the throwOutForm fields.
+        //Determines which storage category the thrown out product belongs to.
+        const storage = Object.keys(productLists).find( //Object.keys(productLists) Creates an array with the elements of the storage lists, "Fridge" etc.//
+            //find() searches the array and returns the key found in the code line below.
+            (key) => productLists[key] === throwOutRow.parentElement //=> compares
+            //productLists[key] gets the storage list for the current key
+            //throwOutRow.parentElement refers to the storage list (fx. "Køleskab") that contains the thrown out product.
         );
-
+        //Det som Food Waste loggen gemmer 
         logFoodWaste({
             productName: throwOutRow.dataset.productName,
             barcode: throwOutRow.dataset.barcode,
             storage: storage,
             expiryDate: throwOutRow.dataset.expiryDate,
-            opened: throwOutRow.dataset.opened === "true",
+            opened: throwOutRow.dataset.opened === "true", //checks for the exact string "true", and then converts it into a boolean, so "true" becomes true.
             reason: formData.get("reason"),
-            amount: Number(formData.get("amount")),
-            thrownOutAt: new Date().toISOString(),
+            amount: Number(formData.get("amount")), //Number(..) converts string into a numeric value.//
+            //Form values are normally returned as strings, but we need it as numbers for calculations later.
+            thrownOutAt: new Date().toISOString(), //Converts time and date into a string. fx. "2026-11-27T16:03:39.398Z"
         });
 
-        throwOutRow.remove();
+        throwOutRow.remove(); // the row of the thrown out product is removed from the table.
         saveState();
     }
 
     throwOutDialog.close();
 });
 
-throwOutDialog.addEventListener("close", () => {
-    throwOutForm.reset();
-    throwOutRow = null;
+throwOutDialog.addEventListener("close", () => { //what happens when throwOutDialog is closed, instead of submitted.
+    throwOutForm.reset(); // the throwOutForm is reset, meaning the product is not not saved
+    throwOutRow = null; // when the throwOutDialog is closed, throwOutRow get an empty value.
 });
 
 sortProductsButton.addEventListener("click", () => {
@@ -578,7 +586,7 @@ if (authKnap) { //It only runs on pages that have the button
     }
   });
 
-  // Clic in "Log ind" 
+  // Click on "Log ind" 
   loginSend.addEventListener('click', async () => {
     const svar = await fetch('/api/login', {
       method: 'POST',
