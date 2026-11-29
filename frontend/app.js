@@ -402,14 +402,17 @@ throwOutDialog.addEventListener("click", (event) => {
 throwOutForm.addEventListener("submit", (event) => { // What happens when submitting the throwOutDialog
     event.preventDefault();
 
-    if (throwOutRow) { //if makes sure that the block only runs if there is a throwOutRow.
-        const formData = new FormData(throwOutForm); //Collects values entered in the throwOutForm fields.
-        //Determines which storage category the thrown out product belongs to.
-        const storage = Object.keys(productLists).find( //Object.keys(productLists) Creates an array with the elements of the storage lists, "Fridge" etc.//
-            //find() searches the array and returns the key found in the code line below.
-            (key) => productLists[key] === throwOutRow.parentElement //=> compares
-            //productLists[key] gets the storage list for the current key
-            //throwOutRow.parentElement refers to the storage list (fx. "Køleskab") that contains the thrown out product.
+    // Only runs if a row is remembered (when a trashcan button is clicked)
+    if (throwOutRow) {
+        // Collects the values the user selected in the throw-out form
+        const formData = new FormData(throwOutForm);
+        
+        // Finds the name of the storage the product is in ("fridge", "freezer" or "pantry").
+        // Object.keys(productLists) creates an array of the names → ["fridge", "freezer", "pantry"].
+        // find() checks each name and returns the first one where the arrow function (=>) is true.
+        // productLists[key] gets the storage list for the current key.
+        const storage = Object.keys(productLists).find(
+            (key) => productLists[key] === throwOutRow.parentElement
         );
         //Det som Food Waste loggen gemmer 
         logFoodWaste({
@@ -417,7 +420,7 @@ throwOutForm.addEventListener("submit", (event) => { // What happens when submit
             barcode: throwOutRow.dataset.barcode,
             storage: storage,
             expiryDate: throwOutRow.dataset.expiryDate,
-            opened: throwOutRow.dataset.opened === "true", //checks for the exact string "true", and then converts it into a boolean, so "true" becomes true.
+            opened: throwOutRow.dataset.opened === "true", 
             reason: formData.get("reason"),
             amount: Number(formData.get("amount")), //Number(..) converts string into a numeric value.//
             //Form values are normally returned as strings, but we need it as numbers for calculations later.
