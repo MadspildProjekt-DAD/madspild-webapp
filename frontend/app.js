@@ -126,14 +126,15 @@ function createProductRow(productList, product) {
         saveState();
     });
 
+    /* Creates a checkbox for "Smidt ud" */
     const throwOutButton = document.createElement("button");
     throwOutButton.type = "button";
     throwOutButton.className = "throw-out";
     throwOutButton.textContent = "🗑";
     throwOutButton.setAttribute("aria-label", "Smid ud");
     row.cells[4].appendChild(throwOutButton);
-    throwOutButton.addEventListener("click", () => {
-        throwOutRow = row; //
+    throwOutButton.addEventListener("click", () => { /* If the button is clicked on, the row is saved in throwOutRow and the dialog is opened */
+        throwOutRow = row;
         throwOutDialog.showModal();
     });
 
