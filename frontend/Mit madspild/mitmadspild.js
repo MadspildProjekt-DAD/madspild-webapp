@@ -1,5 +1,5 @@
-const WASTE_STORAGE_KEY = "madspild-log";
-const foodWaste = JSON.parse(localStorage.getItem(WASTE_STORAGE_KEY)) || [];
+const WASTE_STORAGE_KEY = "madspild-log"; 
+const foodWaste = JSON.parse(localStorage.getItem(WASTE_STORAGE_KEY)) || []; 
 const moneyLostText = document.querySelector("#money-lost");
 
 function getPrice(barcode) {
@@ -11,14 +11,16 @@ function formatKr(number) {
     return number.toLocaleString("da-DK", { style: "currency", currency: "DKK" });
 }
 
-let totalMoneyLost = 0;
-foodWaste.forEach((entry) => {
+/* Calculate total money lost due to food waste and update the text content of the moneyLostText element. */
+let totalMoneyLost = 0; /* Set total money lost to 0 */
+foodWaste.forEach((entry) => { /* For each entry in the foodWaste array, get the price of the product using its barcode and add it to the total money lost. */
     const price = getPrice(entry.barcode);
-    totalMoneyLost += price * entry.amount / 100;
+    totalMoneyLost += price * entry.amount / 100; 
 });
 
 moneyLostText.textContent = formatKr(totalMoneyLost);
 
+/* Define reason labels */
 const reasonLabels = {
     "too-old": "Overskredet udløbsdato",
     "dont-like": "Kunne ikke lide maden",
@@ -26,6 +28,7 @@ const reasonLabels = {
     "other": "Anden årsag",
 };
 
+/* Define reason counts and set them to 0 */
 const reasonCounts = {
     "too-old": 0,
     "dont-like": 0,
@@ -33,15 +36,17 @@ const reasonCounts = {
     "other": 0
 };
 
+/* Count the number of occurrences of each reason in the foodWaste array and update the reasonCounts object. */
 foodWaste.forEach((entry) => {
     if (entry.reason in reasonCounts) {
         reasonCounts[entry.reason] += 1;
     }
 });
 
-
+/* Create a pie chart using Chart.js to visualize the reasons for food waste. */
 const chartCanvas = document.querySelector("#waste-chart");
 
+/* Create a new Chart with the specified configuration. */
 new Chart(chartCanvas, {
     type: "pie",
     data: {
