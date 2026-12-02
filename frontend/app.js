@@ -402,16 +402,10 @@ throwOutForm.addEventListener("submit", (event) => {
 
     if (throwOutRow) {
         const formData = new FormData(throwOutForm);
-        const storage = Object.keys(productLists).find(
-            (key) => productLists[key] === throwOutRow.parentElement
-        );
 
         logFoodWaste({
             productName: throwOutRow.dataset.productName,
             barcode: throwOutRow.dataset.barcode,
-            storage: storage,
-            expiryDate: throwOutRow.dataset.expiryDate,
-            opened: throwOutRow.dataset.opened === "true",
             reason: formData.get("reason"),
             amount: Number(formData.get("amount")),
             thrownOutAt: new Date().toISOString(),
