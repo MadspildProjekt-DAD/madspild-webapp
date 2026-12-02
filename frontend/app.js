@@ -406,8 +406,6 @@ throwOutForm.addEventListener("submit", (event) => {
         logFoodWaste({
             productName: throwOutRow.dataset.productName,
             barcode: throwOutRow.dataset.barcode,
-            expiryDate: throwOutRow.dataset.expiryDate,
-            opened: throwOutRow.dataset.opened === "true",
             reason: formData.get("reason"),
             amount: Number(formData.get("amount")),
             thrownOutAt: new Date().toISOString(),
