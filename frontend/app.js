@@ -407,21 +407,10 @@ throwOutForm.addEventListener("submit", (event) => { // What happens when submit
     if (throwOutRow) {
         // Collects the values the user selected in the throw-out form
         const formData = new FormData(throwOutForm);
-        
-        // Finds the name of the storage the product is in ("fridge", "freezer" or "pantry").
-        // Object.keys(productLists) creates an array of the names → ["fridge", "freezer", "pantry"].
-        // find() checks each name and returns the first one where the arrow function (=>) is true.
-        // productLists[key] gets the storage list for the current key.
-        const storage = Object.keys(productLists).find(
-            (key) => productLists[key] === throwOutRow.parentElement
-        );
-        //Det som Food Waste loggen gemmer 
+
         logFoodWaste({
             productName: throwOutRow.dataset.productName,
             barcode: throwOutRow.dataset.barcode,
-            storage: storage,
-            expiryDate: throwOutRow.dataset.expiryDate,
-            opened: throwOutRow.dataset.opened === "true", 
             reason: formData.get("reason"),
             amount: Number(formData.get("amount")), //Number(..) converts string into a numeric value.//
             //Form values are normally returned as strings, but we need it as numbers for calculations later.
