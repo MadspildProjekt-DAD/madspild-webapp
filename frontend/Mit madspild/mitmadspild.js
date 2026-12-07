@@ -20,7 +20,7 @@ foodWaste.forEach((entry) => { /* For each entry in the foodWaste array, get the
 
 moneyLostText.textContent = formatKr(totalMoneyLost);
 
-/* Define reason labels */
+/* Define reason labels - chart */
 const reasonLabels = {
     "too-old": "Overskredet udløbsdato",
     "dont-like": "Kunne ikke lide maden",
@@ -28,7 +28,7 @@ const reasonLabels = {
     "other": "Anden årsag",
 };
 
-/* Define reason counts and set them to 0 */
+/* Define reason counts and set them to 0 - for chart */
 const reasonCounts = {
     "too-old": 0,
     "dont-like": 0,
