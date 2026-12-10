@@ -131,7 +131,6 @@ function createProductRow(productList, product) {
     throwOutButton.type = "button";
     throwOutButton.className = "throw-out";
     throwOutButton.textContent = "🗑";
-    throwOutButton.setAttribute("aria-label", "Smid ud");
     row.cells[4].appendChild(throwOutButton);
     throwOutButton.addEventListener("click", () => {
         throwOutRow = row;
