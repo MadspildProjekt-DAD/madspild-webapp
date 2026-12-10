@@ -124,7 +124,7 @@ function createProductRow(productList, product) {
         saveState();
     });
 
-    /* Creates a checkbox for "Smidt ud" */
+    /* Creates a buttonfor "Smidt ud" */
     const throwOutButton = document.createElement("button");
     throwOutButton.type = "button";
     throwOutButton.className = "throw-out";
