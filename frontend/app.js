@@ -423,9 +423,9 @@ throwOutForm.addEventListener("submit", (event) => { // What happens when submit
     throwOutDialog.close();
 });
 
-throwOutDialog.addEventListener("close", () => { //what happens when throwOutDialog is closed, instead of submitted.
-    throwOutForm.reset(); // the throwOutForm is reset, meaning the product is not not saved
-    throwOutRow = null; // when the throwOutDialog is closed, throwOutRow get an empty value.
+throwOutDialog.addEventListener("close", () => {
+    throwOutForm.reset();
+    throwOutRow = null;
 });
 
 sortProductsButton.addEventListener("click", () => {
