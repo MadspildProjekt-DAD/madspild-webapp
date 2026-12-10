@@ -129,7 +129,6 @@ function createProductRow(productList, product) {
     throwOutButton.type = "button";
     throwOutButton.className = "throw-out";
     throwOutButton.textContent = "🗑";
-    throwOutButton.setAttribute("aria-label", "Smid ud");
     row.cells[4].appendChild(throwOutButton);
     throwOutButton.addEventListener("click", () => { /* If the button is clicked on, the row is saved in throwOutRow and the dialog is opened */
         throwOutRow = row;
