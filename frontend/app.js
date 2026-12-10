@@ -392,7 +392,7 @@ addProductDialog.addEventListener("click", (event) => {
     }
 });
 
-//
+// Close the throwOutDialog by clicking outside of it
 throwOutDialog.addEventListener("click", (event) => {
     if (event.target === throwOutDialog) {
         throwOutDialog.close();
