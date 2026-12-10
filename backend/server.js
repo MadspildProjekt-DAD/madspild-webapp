@@ -24,8 +24,9 @@ app.use(express.static(path.join(__dirname, '../frontend')));
 const brugere = [
     { brugernavn: 'Cassiopeia', adgangskode: '1234' },
     { brugernavn: 'Gruppe1',   adgangskode: 'AAU2026' },
-    { brugernavn: 'Sofie' ,  adgangskode: '5678' }
-];
+    { brugernavn: 'Sofie' ,  adgangskode: '5678' },
+    { brugernavn: 'Mikkel', adgangskode: 'abcd' }
+    ];
 // -----------------------------------------------------
 
 //test af serveren
