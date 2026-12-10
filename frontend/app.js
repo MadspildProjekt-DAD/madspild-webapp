@@ -124,7 +124,7 @@ function createProductRow(productList, product) {
         saveState();
     });
 
-    /* Creates a buttonfor "Smidt ud" */
+    /* Creates a button for "Smidt ud" */
     const throwOutButton = document.createElement("button");
     throwOutButton.type = "button";
     throwOutButton.className = "throw-out";
