@@ -422,7 +422,7 @@ throwOutForm.addEventListener("submit", (event) => { // What happens when submit
 
     throwOutDialog.close();
 });
-
+// Resets the throwOutDialog when it closes
 throwOutDialog.addEventListener("close", () => {
     throwOutForm.reset();
     throwOutRow = null;
