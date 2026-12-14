@@ -411,7 +411,6 @@ throwOutForm.addEventListener("submit", (event) => {
             barcode: throwOutRow.dataset.barcode,
             reason: formData.get("reason"),
             amount: Number(formData.get("amount")),
-            thrownOutAt: new Date().toISOString(),
         });
 
         throwOutRow.remove();
