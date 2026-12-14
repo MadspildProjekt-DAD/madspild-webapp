@@ -167,6 +167,7 @@ function loadState() {
     }
 }
 
+//Logs the food waste entry
 function logFoodWaste(entry) {
     const saved = JSON.parse(localStorage.getItem(WASTE_STORAGE_KEY)) || [];
     saved.push(entry);
