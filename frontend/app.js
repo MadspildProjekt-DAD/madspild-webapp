@@ -399,29 +399,26 @@ throwOutDialog.addEventListener("click", (event) => {
     }
 });
 
-throwOutForm.addEventListener("submit", (event) => { // What happens when submitting the throwOutDialog
+// Handles the submission of the throwOutForm 
+throwOutForm.addEventListener("submit", (event) => {
     event.preventDefault();
-
-    // Only runs if a row is remembered (when a trashcan button is clicked)
     if (throwOutRow) {
-        // Collects the values the user selected in the throw-out form
         const formData = new FormData(throwOutForm);
 
         logFoodWaste({
             productName: throwOutRow.dataset.productName,
             barcode: throwOutRow.dataset.barcode,
             reason: formData.get("reason"),
-            amount: Number(formData.get("amount")), //Number(..) converts string into a numeric value.//
-            //Form values are normally returned as strings, but we need it as numbers for calculations later.
-            thrownOutAt: new Date().toISOString(), //Converts time and date into a string. fx. "2026-11-27T16:03:39.398Z"
+            amount: Number(formData.get("amount")),
+            thrownOutAt: new Date().toISOString(),
         });
 
-        throwOutRow.remove(); // the row of the thrown out product is removed from the table.
+        throwOutRow.remove();
         saveState();
     }
-
     throwOutDialog.close();
 });
+
 // Resets the throwOutDialog when it closes
 throwOutDialog.addEventListener("close", () => {
     throwOutForm.reset();
